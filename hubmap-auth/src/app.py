@@ -51,6 +51,7 @@ app.config['ONTOLOGY_API_STATUS_URL'] = app.config['ONTOLOGY_API_STATUS_URL'].st
 app.config['UKV_API_STATUS_URL'] = app.config['UKV_API_STATUS_URL'].strip('/')
 app.config['DATA_PRODUCTS_API_STATUS_URL'] = app.config['DATA_PRODUCTS_API_STATUS_URL'].strip('/')
 app.config['SCFIND_API_STATUS_URL'] = app.config['SCFIND_API_STATUS_URL'].strip('/')
+app.config['USER_TEMPLATES_API_STATUS_URL'] = app.config['USER_TEMPLATES_API_STATUS_URL'].strip('/')
 
 # LRU Cache implementation with per-item time-to-live (TTL) value
 # with a memoizing callable that saves up to maxsize results based on a Least Frequently Used (LFU) algorithm
@@ -492,6 +493,7 @@ def get_status_data():
     UKV_API = 'ukv_api'
     DATA_PRODUCTS_API = 'data_products_api'
     SCFIND_API = 'scfind_api'
+    USER_TEMPLATES_API = 'user_templates_api'
     SCFIND_STATUS = 'scfind_status'
 
     # Gateway version and build are parsed from VERSION and BUILD files directly
@@ -511,6 +513,7 @@ def get_status_data():
         ONTOLOGY_API: {},
         UKV_API: {},
         DATA_PRODUCTS_API: {},
+        USER_TEMPLATES_API: {},
         SCFIND_API: {}
     }
 
@@ -540,6 +543,9 @@ def get_status_data():
 
     # data products API
     status_data[DATA_PRODUCTS_API] = _get_status_info(target_url=app.config["DATA_PRODUCTS_API_STATUS_URL"])
+
+    # user templates API
+    status_data[USER_TEMPLATES_API] = _get_status_info(target_url=app.config["USER_TEMPLATES_API_STATUS_URL"])
 
     # N. B. SCFIND_API_STATUS_URL does not return 'application/json' in api_response.headers.get('Content-Type')
     #       but rather text/html.  The text body is not JSON, but just the string 'ok'. The dict returned by
